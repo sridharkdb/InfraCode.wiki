@@ -58,7 +58,7 @@ access suing "kubectl porti-forward 8080:80 and access http://localhost:8080/med
 
 future improvements:
 1. LocalSettings.php should mask all sensitive info and avoid configmap 
-2. helm through terraform is not recommended(for just demo purpose used her) , always run deploy charts using cd pipelines 
+2. helm through terraform is not recommended(for just demo purpose used here) , always run deploy charts using cd pipelines 
 3. add more logics and templates to Github Actions 
 4. SSO integration to Mediawiki login portal
 5. Ingress route or Istio route create and access portal using FQDN 
