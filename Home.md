@@ -7,6 +7,8 @@ clone this repo and run the docker build using [Dockerfile](https://github.com/s
 Push the image to Dockerregistry hub 
 `docker push  sridharkdb/hyd-devops:v1.41.0-mediawiki-oralnx8.9 --no-cache .`
 
+apache access and error logs will be write to stdout and stderr console logs
+
 # AKS steps:
 **1. create a service prinicipal**
 
@@ -28,10 +30,11 @@ to save the terraform state file we will create a blob storage and note the stor
 `auth.createDatabase=true,auth.database=mediawiki,auth.username=wiki,auth.password=xxxxx \`
 `bitnami/mysql`
 
-**4. Mediawiki helm chart preparation**
-We have multiple options to automate the Mediawiki DB tables  and LocalSettings.php auto creation using either browser based installation copying the LocalSettings.php file to container using volume mounts or  a smiple automated install.php script. 
+**4. Mediawiki heauto creation using either lm chart preparation**
+the Traiditional browser based installation complete process is not good for containers , and copying LocalSettings.php to cotnainer will be challenging I have used  pre-commit helm hook will populate and run the db initilization scripts . 
 I have used install.php script here.
-Login to  mediawiki container to sourcecode location /var/www/mediawiki and make sure to change --server=http://ingress_fqdn to access over public and run the hp maintenance/install.php with args , will automate this manual  step .
+make sure to change --server=http://ingress_fqdn to access over public and run the hp maintenance/install.php with args , will automate this manual  step.
+this command we need to run as pre-commit hook for mediawiki
 `php maintenance/install.php --dbname=mediawiki --dbserver="database" --installdbuser=wiki --installdbpass=xxxx \`
 `--dbuser=wiki --dbpass=xxxxx --server="http://localhost" --scriptpath=/mediawiki --lang=en --pass=xxxxxx "TechWiki" "admin"`
 
