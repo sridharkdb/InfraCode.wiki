@@ -42,11 +42,13 @@ refer the  [configmap.yaml](https://github.com/sridharkdb/InfraCode/blob/main/k8
 `helm upgrade --install mediawiki ./mediawiki `
 
 
- 5**. Github Actions setup**
+ **5. Github Actions setup**
 create the github actions for multi stage build and deploy job like for build/push to dockerregistry and terraform to create the AKS cluster (for this demo AKS exposed to public traffic but in general security practice AKS api server should be on private vnet )
 And also use the ACR instead the public dockerhub registry .]
 Add secrets to repositories in Github
 
 ![image](https://github.com/sridharkdb/InfraCode/assets/5213552/11ffc6ba-6160-4bb2-b559-a51a2f7f58a1)
 
+
+**6
 
