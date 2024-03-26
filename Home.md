@@ -13,14 +13,14 @@ Push the image to Dockerregistry hub
 `az login --use-device-code`
 `az ad sp create-for-rbac --name <service_principal_name> --role Contributor --scopes /subscriptions/<subscription_id>`
 
-**2. export SP credentials and ceate azureblob storage container for saving the terraform statefile 
+**2. export SP credentials and azure blob storage container**
 
 `export ARM_SUBSCRIPTION_ID="<azure_subscription_id>"`
 `export ARM_TENANT_ID="<azure_subscription_tenant_id>"`
 `export ARM_CLIENT_ID="<service_principal_appid>"`
 `export ARM_CLIENT_SECRET="<service_principal_password>"`
 
-create the blob storage and note the storage account name , blob container name and folder , we will pass these values at terraform backend provider block.
+to save the terraform state file we will create a blob storage and note the storage account name , blob container name and folder , we will pass these values at terraform backend provider block.
 
 **3. Github Actions setup**
 create the github actions for multi stage build and deploy job like for build/push to dockerregistry and terraform to create the AKS cluster (for this demo AKS exposed to public traffic but in general security practice AKS api server should be on private vnet )
