@@ -22,7 +22,14 @@ Push the image to Dockerregistry hub
 
 **3. Github Actions setup**
 create the github actions for multi stage build and deploy job like for build/push to dockerregistry and terraform to create the AKS cluster (for this demo AKS exposed to public traffic but in general security practice AKS api server should be on private vnet )
+And also use the ACR instead the public dockerhub registry .
 
+
+**4. Mediawiki helm chart preparation:
+We have multiple options to automate the Mediawiki DB tables auto creation and LocalSettings.php using 
+go to mediawiki container to sourcecode location /var/www/mediawiki and make sure to change --server=http://ingress_fqdn to access over public .
+`php maintenance/install.php --dbname=mediawiki --dbserver="database" --installdbuser=wiki --installdbpass=xxxx \`
+`--dbuser=wiki --dbpass=xxxxx --server="http://localhost" --scriptpath=/mediawiki --lang=en --pass=xxxxxx "TechWiki" "admin"`
 
 
  
