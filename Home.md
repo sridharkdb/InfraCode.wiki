@@ -66,7 +66,9 @@ future improvements:
 7. make the seamless automated build/deploy process to avoid manual steps.
 8. use ACR or other private container registry to store docker containers and also AKS should be deployed to private networking we should use self hosted agents in the same network to connect to AKS api server
 9. Implement  hooks pre-commit-terraform hooks like terrascan , checkov, tflint , terragrunt 
-10. add monitoring and alert metrics and grafana dashboards
-11. run backup jobs for database 
+10. add monitoring and alert metrics and grafana dashboards, and Teams Integration.
+11. run backup jobs for database , enable SMTP and other performance improvment steps.
 12. update  AKS,Azure terraform resuable code 
 13. create the resuable cloud-agnstic terraform code to deploy to variout public cloud vendors
+14. test the event driven autoscaling using KEDA for Mediawiki
+15. check the Tracing OpenTelemetry tool for  mediawiki web .
