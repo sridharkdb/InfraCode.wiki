@@ -41,6 +41,8 @@ We should securely call the secret store using oss vault or azure keyvault for d
 
 refer the  [configmap.yaml](https://github.com/sridharkdb/InfraCode/blob/main/k8s/charts/mediakwiki/templates/configmap.yaml)
 
+`helm upgrade --install mediawiki ./mediawiki `
+
 
  
 
