@@ -63,4 +63,9 @@ future improvements:
 4. SSO integration to Mediawiki login portal
 5. Ingress route or Istio route create and access portal using FQDN 
 6. perfomance related all metrics fine tune for production use cases
-
+7. seamless automated build/deploy process to minimise the manual steps
+8. use ACR or other container registry to store docker containers
+9. Implement  hooks pre-commit-terraform hooks like terrascan , checkov, tflint , terragrunt 
+10. add monitoring and alert metrics and grafana dashboards
+11. run backup jobs for database 
+12
