@@ -53,7 +53,7 @@ Add secrets to repositories in Github
 ![image](https://github.com/sridharkdb/InfraCode/assets/5213552/11ffc6ba-6160-4bb2-b559-a51a2f7f58a1)
 
 
-**6 Mediawiki portal access
+**6 Mediawiki portal access**
 access suing "kubectl porti-forward 8080:80 and access http://localhost:8080/mediawiki/
 
 future improvements:
