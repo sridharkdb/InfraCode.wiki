@@ -9,7 +9,7 @@ Push the image to Dockerregistry hub
 
 apache access and error logs will be write to stdout and stderr console logs
 
-# AKS steps:
+# Deploy steps:
 **1. create a service prinicipal**
 
 `az login --use-device-code`
