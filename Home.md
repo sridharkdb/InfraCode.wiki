@@ -1,6 +1,6 @@
 # Mediawiki deployment steps to k8s (AKS) using helm charts and github actions
 # Pre-requisites
-docker,helm,teraform,kubectl,git,mediawiki latest source code , mysql database ,dockerhub credentials
+Intall client tools docker,helm,teraform,kubectl,git,mediawiki latest source code , mysql database ,dockerhub credentials
 # Docker Build Steps:
 clone this repo and run the docker build using [Dockerfile](https://github.com/sridharkdb/InfraCode/blob/main/dockerbase/mediawiki/Dockerfile) command to create a base image using oraclelinuxi8
 `e.g. docker build -t sridharkdb/hyd-devops:v1.41.0-mediawiki-oralnx8.9 --no-cache .`
