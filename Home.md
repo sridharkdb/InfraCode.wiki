@@ -53,8 +53,14 @@ Add secrets to repositories in Github
 ![image](https://github.com/sridharkdb/InfraCode/assets/5213552/11ffc6ba-6160-4bb2-b559-a51a2f7f58a1)
 
 
-**6
+**6 Mediawiki portal access
+access suing "kubectl porti-forward 8080:80 and access http://localhost:8080/mediawiki/
 
 future improvements:
-
+1. LocalSettings.php should mask all sensitive info and avoid configmap 
+2. helm through terraform is not recommended(for just demo purpose used her) , always run deploy charts using cd pipelines 
+3. add more logics and templates to Github Actions 
+4. SSO integration to Mediawiki login portal
+5. Ingress route or Istio route create and access portal using FQDN 
+6. perfomance related all metrics fine tune for production use cases
 
