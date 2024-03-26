@@ -1,18 +1,20 @@
 # Mediawiki deployment steps to k8s (AKS) using helm charts and github actions
+this wiki helps us to deploy the mediawiki latest build using helm, terraform and github actions. just change the backend azure blob and SP credentials
+Locally terraform plan and apply is working. Github actions need to fix the apply job 
 # Pre-requisites
 Intall client tools docker,helm,teraform,kubectl,git,mediawiki latest source code , mysql database ,dockerhub credentials
 # Docker Build Steps:
-clone this repo and run the docker build using [Dockerfile](https://github.com/sridharkdb/InfraCode/blob/main/dockerbase/mediawiki/Dockerfile) command to create a base image using oraclelinuxi8
-`e.g. docker build -t sridharkdb/hyd-devops:v1.41.0-mediawiki-oralnx8.9 --no-cache .`
+clone this repo and run the docker build using [Dockerfile](https://github.com/sridharkdb/InfraCode/blob/main/dockerbase/mediawiki/Dockerfile) command to create a base image using oraclelinuxi8 cd https://github.com/sridharkdb/InfraCode/tree/main/terraform/azure/aks/charts/mediawiki
+`e.g. docker build -t sridharkdb/iac-hyd:mediawiki-oralnx8-v1.0 --no-cache .`
 Push the image to Dockerregistry hub 
-`docker push  sridharkdb/hyd-devops:v1.41.0-mediawiki-oralnx8.9 --no-cache .`
+`docker push  sridharkdb/iac-hyd:mediawiki-oralnx8-v1.0 `
 
 apache access and error logs will be write to stdout and stderr console logs
 
 # Deploy steps:
 **1. create a service prinicipal**
 
-`az login --use-device-code`
+`az login --use-device-code` #can also use managed identity OIDC credentials 
 `az ad sp create-for-rbac --name <service_principal_name> --role Contributor --scopes /subscriptions/<subscription_id>`
 
 **2. export SP credentials and azure blob storage container**
@@ -25,10 +27,10 @@ apache access and error logs will be write to stdout and stderr console logs
 to save the terraform state file we will create a blob storage and note the storage account name , blob container name and folder , we will pass these values at terraform backend provider block.
 
 **3. Install and create mysql helm chart**
- provide the required dbname,dbuser and dbpassword for Mediawiki using mysql helm char
-`helm install mysql-sts-8.0 --set auth.rootPassword=xxxx,metrics.enabled=true,auth.rootPassword=xxxx, \`
-`auth.createDatabase=true,auth.database=mediawiki,auth.username=wiki,auth.password=xxxxx \`
-`bitnami/mysql`
+cd https://github.com/sridharkdb/InfraCode/tree/main/terraform/azure/aks/charts/mysql
+ provide the required dbname,dbuser and dbpassword for Mediawiki using mysql helm chart
+`helm install mysql --set auth.rootPassword=xxxx,metrics.enabled=true,auth.rootPassword=xxxx, \`
+`auth.createDatabase=true,auth.database=mediawiki,auth.username=wiki,auth.password=xxxxx .
 
 **4. Mediawiki heauto creation using either lm chart preparation**
 the Traiditional browser based installation complete process is not good for containers , and copying LocalSettings.php to cotnainer will be challenging I have used  pre-commit helm hook will populate and run the db initilization scripts . 
@@ -54,7 +56,7 @@ Add secrets to repositories in Github
 
 
 **6 Mediawiki portal access**
-access suing "kubectl porti-forward 8080:80 and access http://localhost:8080/mediawiki/
+using "kubectl porti-forward 8080:80 and access http://localhost:8080/mediawiki/
 
 future improvements:
 1. LocalSettings.php should mask all sensitive info and avoid configmap 
