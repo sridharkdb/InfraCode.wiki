@@ -17,7 +17,7 @@ apache access and error logs will be write to stdout and stderr console logs
 `az login --use-device-code` #can also use managed identity OIDC credentials 
 `az ad sp create-for-rbac --name <service_principal_name> --role Contributor --scopes /subscriptions/<subscription_id>`
 
-**2. export SP credentials and azure blob storage container**
+**2. export SP and azure blob storage container credentials **
 
 `export ARM_SUBSCRIPTION_ID="<azure_subscription_id>"`
 `export ARM_TENANT_ID="<azure_subscription_tenant_id>"`
@@ -32,11 +32,9 @@ cd https://github.com/sridharkdb/InfraCode/tree/main/terraform/azure/aks/charts/
 `helm install mysql --set auth.rootPassword=xxxx,metrics.enabled=true,auth.rootPassword=xxxx, \`
 `auth.createDatabase=true,auth.database=mediawiki,auth.username=wiki,auth.password=xxxxx .
 
-**4. Mediawiki heauto creation using either lm chart preparation**
-the Traiditional browser based installation complete process is not good for containers , and copying LocalSettings.php to cotnainer will be challenging I have used  pre-commit helm hook will populate and run the db initilization scripts . 
-I have used install.php script here.
-make sure to change --server=http://ingress_fqdn to access over public and run the hp maintenance/install.php with args , will automate this manual  step.
-this command we need to run as pre-commit hook for mediawiki
+**4. Mediawiki DB tables auto population using Helm pre-install hooks**
+the Traiditional browser based installation complete process is not good for containers , and copying LocalSettings.php to cotnainer will be challenging I have used  pre-commit helm hook will populate and run the db initilization scripts. copy the LocalSettings.php to configmap.yaml 
+make sure to change --server=http://ingress_fqdn to access over public. LocalSettings.php configmap creation is manual step now but will automate 
 `php maintenance/install.php --dbname=mediawiki --dbserver="database" --installdbuser=wiki --installdbpass=xxxx \`
 `--dbuser=wiki --dbpass=xxxxx --server="http://localhost" --scriptpath=/mediawiki --lang=en --pass=xxxxxx "TechWiki" "admin"`
 
@@ -56,17 +54,17 @@ Add secrets to repositories in Github
 
 
 **6 Mediawiki portal access**
-using "kubectl porti-forward 8080:80 and access http://localhost:8080/mediawiki/
+using "kubectl porti-forward 8080:80 , go to http://localhost:8080/mediawiki/
 
 future improvements:
-1. LocalSettings.php should mask all sensitive info and avoid configmap 
-2. helm through terraform is not recommended(for just demo purpose used here) , always run deploy charts using cd pipelines 
-3. add more logics and templates to Github Actions 
-4. SSO integration to Mediawiki login portal
+1. LocalSettings.php should mask all sensitive info and avoid configmaps or manual secrets passing to k8s 
+2. Running helm deploy charts through terraform is not recommended(for just demo purpose used here) , always run deploy charts using cd pipelines 
+3. add more logics and templates to Github Actions.
+4. SSO integration to Mediawiki login portal.
 5. Ingress route or Istio route create and access portal using FQDN 
-6. perfomance related all metrics fine tune for production use cases
-7. seamless automated build/deploy process to minimise the manual steps
-8. use ACR or other container registry to store docker containers
+6. perfomance related all metrics fine tune for production use cases.
+7. make the seamless automated build/deploy process to avoid manual steps.
+8. use ACR or other private container registry to store docker containers and also AKS should be deployed to private networking we should use self hosted agents in the same network to connect to AKS api server
 9. Implement  hooks pre-commit-terraform hooks like terrascan , checkov, tflint , terragrunt 
 10. add monitoring and alert metrics and grafana dashboards
 11. run backup jobs for database 
