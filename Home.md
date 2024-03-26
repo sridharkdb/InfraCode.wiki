@@ -22,18 +22,14 @@ Push the image to Dockerregistry hub
 
 to save the terraform state file we will create a blob storage and note the storage account name , blob container name and folder , we will pass these values at terraform backend provider block.
 
-**3. Github Actions setup**
-create the github actions for multi stage build and deploy job like for build/push to dockerregistry and terraform to create the AKS cluster (for this demo AKS exposed to public traffic but in general security practice AKS api server should be on private vnet )
-And also use the ACR instead the public dockerhub registry .
-
-**4. Install and create mysql helm chart**
+**3. Install and create mysql helm chart**
  provide the required dbname,dbuser and dbpassword for Mediawiki using mysql helm char
 `helm install mysql-sts-8.0 --set auth.rootPassword=xxxx,metrics.enabled=true,auth.rootPassword=xxxx, \`
 `auth.createDatabase=true,auth.database=mediawiki,auth.username=wiki,auth.password=xxxxx \`
 `bitnami/mysql`
 
-**5. Mediawiki helm chart preparation**
-We have multiple options to automate the Mediawiki DB tables auto creation and LocalSettings.php using either browser based installation copying the LocalSettings.php file to container using volume mounts or  a smiple automated install.php script. 
+**4. Mediawiki helm chart preparation**
+We have multiple options to automate the Mediawiki DB tables  and LocalSettings.php auto creation using either browser based installation copying the LocalSettings.php file to container using volume mounts or  a smiple automated install.php script. 
 I have used install.php script here.
 Login to  mediawiki container to sourcecode location /var/www/mediawiki and make sure to change --server=http://ingress_fqdn to access over public and run the hp maintenance/install.php with args , will automate this manual  step .
 `php maintenance/install.php --dbname=mediawiki --dbserver="database" --installdbuser=wiki --installdbpass=xxxx \`
@@ -46,5 +42,8 @@ refer the  [configmap.yaml](https://github.com/sridharkdb/InfraCode/blob/main/k8
 `helm upgrade --install mediawiki ./mediawiki `
 
 
- 
+ 5**. Github Actions setup**
+create the github actions for multi stage build and deploy job like for build/push to dockerregistry and terraform to create the AKS cluster (for this demo AKS exposed to public traffic but in general security practice AKS api server should be on private vnet )
+And also use the ACR instead the public dockerhub registry .
+
 
