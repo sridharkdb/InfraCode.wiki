@@ -24,7 +24,8 @@ Push the image to Dockerregistry hub
 create the github actions for multi stage build and deploy job like for build/push to dockerregistry and terraform to create the AKS cluster (for this demo AKS exposed to public traffic but in general security practice AKS api server should be on private vnet )
 And also use the ACR instead the public dockerhub registry .
 
-**4. Install and create the required db name , user and password for Mediawiki using mysql helm chart 
+**4. Install and create mysql helm chart**
+ provide the required dbname,dbuser and dbpassword for Mediawiki using mysql helm char
 `helm install mysql-sts-8.0 --set auth.rootPassword=xxxx,metrics.enabled=true,auth.rootPassword=xxxx, \`
 `auth.createDatabase=true,auth.database=mediawiki,auth.username=wiki,auth.password=xxxxx \`
 `bitnami/mysql`
