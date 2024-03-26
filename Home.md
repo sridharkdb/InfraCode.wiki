@@ -1,6 +1,6 @@
 # Mediawiki deployment steps to k8s (AKS) using helm charts and github actions
 This wiki helps us to deploy the mediawiki latest build using helm, mysql8 ,docker continers,terraform and github actions. just change the backend azure blob and SP credentials
-Locally terraform plan and apply is working. Github actions need to fix the apply job 
+[Locally](https://github.com/sridharkdb/InfraCode/tree/main/terraform/azure/aks)terraform plan and apply is working. [Github Actions](https://github.com/sridharkdb/InfraCode/actions) need to fix the apply job 
 # Pre-requisites
 Intall client tools docker,helm,teraform,kubectl,git,mediawiki latest source code , mysql database ,dockerhub credentials
 # Docker Build Steps:
