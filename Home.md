@@ -68,4 +68,4 @@ future improvements:
 9. Implement  hooks pre-commit-terraform hooks like terrascan , checkov, tflint , terragrunt 
 10. add monitoring and alert metrics and grafana dashboards
 11. run backup jobs for database 
-12
+12. update  AKS,Azure terraform resuable code 
