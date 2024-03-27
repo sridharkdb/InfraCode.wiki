@@ -3,7 +3,7 @@ This wiki helps us to deploy the mediawiki latest build using helm, mysql8 ,dock
 [Local terraform ](https://github.com/sridharkdb/InfraCode/tree/main/terraform/azure/aks)plan and apply is working. 
 CICD entire process is  automated ,please refer [Github Actions](https://github.com/sridharkdb/InfraCode/actions) and  [workflow location](https://github.com/sridharkdb/InfraCode/blob/main/.github/workflows/mk-ci-cd.yaml)
 # Pre-requisites
-Intall client tools docker,helm,teraform,kubectl,git,mediawiki latest source code , mysql database ,dockerhub credentials
+Intall client tools docker,helm,teraform,kubectl,git,azcli,mediawiki latest source code , mysql database ,dockerhub credentials
 # Docker Build Steps:
 clone this repo and run the docker build using [Dockerfile](https://github.com/sridharkdb/InfraCode/blob/main/dockerbase/mediawiki/Dockerfile) command to create a base image using oraclelinuxi8 cd https://github.com/sridharkdb/InfraCode/tree/main/terraform/azure/aks/charts/mediawiki
 `e.g. docker build -t sridharkdb/iac-hyd:mediawiki-oralnx8-v1.0 --no-cache .`
