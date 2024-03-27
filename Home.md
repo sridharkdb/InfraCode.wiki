@@ -1,6 +1,7 @@
 # Mediawiki deployment steps to k8s (AKS) using helm charts and github actions
-This wiki helps us to deploy the mediawiki latest build using helm, mysql8 ,docker continers,terraform and github actions. just change the backend azure blob and SP credentials
-[Locally](https://github.com/sridharkdb/InfraCode/tree/main/terraform/azure/aks)terraform plan and apply is working. [Github Actions](https://github.com/sridharkdb/InfraCode/actions) need to fix the apply job 
+This wiki helps us to deploy the mediawiki latest build using helm, mysql8 ,docker continers,terraform and github actions,please change the backend azure blob and SP credentials
+[Local terraform ](https://github.com/sridharkdb/InfraCode/tree/main/terraform/azure/aks)plan and apply is working. 
+CICD entire process is  automated ,please refer [Github Actions](https://github.com/sridharkdb/InfraCode/actions) and  [workflow location](https://github.com/sridharkdb/InfraCode/blob/main/.github/workflows/mk-ci-cd.yaml)
 # Pre-requisites
 Intall client tools docker,helm,teraform,kubectl,git,mediawiki latest source code , mysql database ,dockerhub credentials
 # Docker Build Steps:
@@ -26,7 +27,7 @@ apache access and error logs will be write to stdout and stderr console logs
 
 to save the terraform state file we will create a blob storage and note the storage account name , blob container name and folder , we will pass these values at terraform backend provider block.
 
-**3. Install and create mysql helm chart**
+**3. Configure and Install mysql helm chart**
 cd https://github.com/sridharkdb/InfraCode/tree/main/terraform/azure/aks/charts/mysql
  provide the required dbname,dbuser and dbpassword for Mediawiki using mysql helm chart
 `helm install mysql --set auth.rootPassword=xxxx,metrics.enabled=true,auth.rootPassword=xxxx, \`
