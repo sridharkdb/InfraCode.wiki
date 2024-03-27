@@ -57,7 +57,7 @@ Add secrets to repositories in Github
 **6 Mediawiki portal access**
 using "kubectl porti-forward 8080:80 , go to http://localhost:8080/mediawiki/
 
-future improvements:
+**Future improvements:**
 1. LocalSettings.php should mask all sensitive info and avoid configmaps or manual secrets passing to k8s 
 2. Running helm deploy charts through terraform is not recommended(for just demo purpose used here) , always run deploy charts using cd pipelines 
 3. add more logics and templates to Github Actions.
